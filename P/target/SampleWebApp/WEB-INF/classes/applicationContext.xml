@@ -1,0 +1,23 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans 
+           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Oracle DB connection pool -->
+    <bean id="dataSource" class="org.apache.commons.dbcp2.BasicDataSource">
+        <property name="driverClassName" value="oracle.jdbc.OracleDriver"/>
+        <property name="url" value="jdbc:oracle:thin:@//10.30.1.75:1521/trial.ireps"/>
+        <property name="username" value="aditya"/>
+        <property name="password" value="aditya123"/>
+    </bean>
+
+    <!-- DAO bean -->
+    <bean id="zoneDao" class="com.example.dao.ZoneDao">
+        <constructor-arg ref="dataSource"/>
+    </bean>
+	<bean id="DataDao" class="com.example.dao.DataDao">
+    <constructor-arg ref="dataSource" />
+</bean>
+	
+</beans>
